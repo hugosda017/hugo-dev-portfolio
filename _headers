@@ -1,0 +1,16 @@
+# ==========================================================
+#  _headers — Cabeçalhos de segurança do HUGO.DEV
+#  Compatível com Cloudflare Pages.
+#  Coloque na RAIZ do repositório (mesma pasta do index.html), SEM extensão.
+# ==========================================================
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://agendeseushorarios.netlify.app; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/logo.svg
+  Cache-Control: public, max-age=31536000, immutable

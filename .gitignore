@@ -1,0 +1,17 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependências (caso adicione no futuro)
+node_modules/
+
+# Logs e temporários
+*.log
+.cache/

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ===== Segurança ===== -->
+<!-- CSP como fallback; os demais cabeçalhos vêm do arquivo _headers (Cloudflare Pages) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://agendeseushorarios.netlify.app; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>Sites e sistemas web sob medida</title>
+<meta name="description" content="Desenvolvimento de sites, landing pages, e-commerce e sistemas web. Solicite seu orçamento." />
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#111111;
+  --bg-3:#161616;
+  --line:#1f1f1f;
+  --line-2:#2a2a2a;
+  --text:#fafafa;
+  --text-dim:#b4b4be;
+  --text-muted:#8b8b95;
+  --green:#34d399;
+  --green-bright:#6ee7b7;
+  --green-deep:#10b981;
+  --green-glow:rgba(52,211,153,.35);
+  --green-glow-soft:rgba(52,211,153,.12);
+  --radius:14px;
+  --radius-lg:24px;
+  --container:1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* === Background grid === */
+.bg-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  opacity:.5;
+}
+.bg-glow{
+  position:fixed;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-glow) 0%,transparent 65%);
+  filter:blur(80px);pointer-events:none;z-index:0;
+  top:-200px;right:-100px;animation:float 20s ease-in-out infinite;
+}
+.bg-glow-2{
+  position:fixed;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-glow-soft) 0%,transparent 65%);
+  filter:blur(80px);pointer-events:none;z-index:0;
+  bottom:-150px;left:-100px;animation:float 25s ease-in-out infinite reverse;
+}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(30px,-30px) scale(1.1)}
+}
+
+/* === Container === */
+.container{max-width:var(--container);margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+/* === Header === */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(10,10,10,.7);
+  border-bottom:1px solid var(--line);
+  transition:all .3s ease;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:.02em}
+.brand img,.brand .brand-logo{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 0 12px rgba(52,211,153,.25));transition:filter .3s ease}
+.brand:hover .brand-logo{filter:drop-shadow(0 0 18px rgba(52,211,153,.55))}
+.brand-text{font-size:.95rem;letter-spacing:.15em}
+.brand-text span{color:var(--green)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{
+  font-size:.9rem;color:var(--text-dim);transition:color .2s;
+  position:relative;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-links a.cta{
+  background:var(--green);color:#000;padding:10px 20px;
+  border-radius:999px;font-weight:600;
+  transition:all .25s ease;
+  box-shadow:0 0 0 0 var(--green-glow);
+}
+.nav-links a.cta:hover{
+  background:var(--green-bright);color:#000;
+  box-shadow:0 0 30px 0 var(--green-glow);
+  transform:translateY(-1px);
+}
+.menu-btn{display:none;font-size:1.5rem;color:var(--text)}
+@media(max-width:768px){
+  .nav-links a:not(.cta){display:none}
+  .nav-links{gap:12px}
+  .nav-links a.cta{padding:8px 14px;font-size:.85rem}
+}
+
+/* === Hero === */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 0 80px;position:relative;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border:1px solid var(--line-2);
+  border-radius:999px;font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;color:var(--text-dim);
+  background:rgba(255,255,255,.02);margin-bottom:32px;
+  animation:fadeUp .8s ease both;
+}
+.hero-tag .dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+.hero h1{
+  font-family:'Unbounded',sans-serif;
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  font-weight:700;line-height:1;letter-spacing:-.03em;
+  margin-bottom:24px;animation:fadeUp .8s .15s ease both;
+}
+.hero h1 .accent{
+  color:var(--green);
+  text-shadow:0 0 40px var(--green-glow);
+  font-style:italic;font-weight:400;
+}
+.hero-sub{
+  font-size:clamp(1.1rem,2vw,1.35rem);
+  color:var(--text-dim);max-width:620px;margin-bottom:40px;
+  animation:fadeUp .8s .3s ease both;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 28px;border-radius:999px;font-weight:600;
+  font-size:.95rem;transition:all .25s ease;letter-spacing:.01em;
+}
+.btn-primary{
+  background:var(--green);color:#000;
+  box-shadow:0 0 0 0 var(--green-glow);
+}
+.btn-primary:hover{
+  background:var(--green-bright);
+  box-shadow:0 0 40px 0 var(--green-glow);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  border:1px solid var(--line-2);color:var(--text);
+}
+.btn-ghost:hover{
+  border-color:var(--green);color:var(--green);
+}
+.btn-arrow{transition:transform .25s ease}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Stats strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;margin-top:80px;padding:32px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  animation:fadeUp .8s .6s ease both;
+}
+.stat-num{
+  font-family:'Unbounded',sans-serif;font-size:2rem;font-weight:600;
+  color:var(--green);
+}
+.stat-label{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;
+  margin-top:4px;
+}
+@media(max-width:768px){
+  .stats{grid-template-columns:repeat(2,1fr);gap:16px}
+  .stat-num{font-size:1.5rem}
+}
+
+/* === Section base === */
+section{padding:120px 0;position:relative}
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  color:var(--green);text-transform:uppercase;letter-spacing:.2em;
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{
+  content:"";width:24px;height:1px;background:var(--green);
+}
+.section-title{
+  font-family:'Unbounded',sans-serif;font-size:clamp(2rem,4.5vw,3.5rem);
+  font-weight:600;line-height:1.05;letter-spacing:-.02em;
+  margin-bottom:24px;max-width:760px;
+}
+.section-title em{color:var(--green);font-style:italic;font-weight:400}
+.section-desc{color:var(--text-dim);font-size:1.1rem;max-width:600px;margin-bottom:64px}
+
+/* === Services === */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.service{
+  background:var(--bg);padding:40px 32px;
+  transition:background .3s ease;position:relative;
+  min-height:280px;display:flex;flex-direction:column;
+}
+.service:hover{background:var(--bg-2)}
+.service-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--green-glow-soft);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;color:var(--green);
+  border:1px solid rgba(52,211,153,.2);
+  transition:all .3s ease;
+}
+.service:hover .service-icon{
+  background:var(--green);color:#000;
+  box-shadow:0 0 20px var(--green-glow);
+}
+.service h3{
+  font-family:'Unbounded',sans-serif;font-size:1.15rem;
+  font-weight:500;margin-bottom:12px;
+}
+.service p{color:var(--text-dim);font-size:.95rem;flex:1}
+.service-num{
+  position:absolute;top:24px;right:24px;
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--text-muted);
+}
+@media(max-width:900px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+}
+
+/* === Portfolio === */
+.project{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  overflow:hidden;background:var(--bg-2);
+  transition:all .3s ease;
+}
+.project:hover{
+  border-color:var(--green);
+  box-shadow:0 20px 60px -20px var(--green-glow);
+}
+.project-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;align-items:stretch}
+.project-preview{
+  background:#000;padding:24px;border-right:1px solid var(--line);
+  position:relative;min-height:420px;
+  display:flex;flex-direction:column;
+}
+.browser-bar{
+  display:flex;align-items:center;gap:8px;padding:0 0 16px;
+  border-bottom:1px solid var(--line);margin-bottom:16px;
+}
+.browser-dot{width:11px;height:11px;border-radius:50%;background:#27272a}
+.browser-dot:nth-child(1){background:#ef4444}
+.browser-dot:nth-child(2){background:#eab308}
+.browser-dot:nth-child(3){background:var(--green)}
+.browser-url{
+  flex:1;background:var(--bg-3);border-radius:6px;
+  padding:6px 12px;font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;color:var(--text-dim);margin-left:12px;
+  display:flex;align-items:center;gap:6px;
+}
+.browser-url::before{content:"🔒";font-size:.7rem}
+.preview-frame{
+  flex:1;border-radius:8px;overflow:hidden;
+  background:#0a0a0a;border:1px solid var(--line);
+  position:relative;
+}
+.preview-frame iframe{
+  width:100%;height:100%;border:0;
+  transform:scale(.7);transform-origin:top left;
+  width:142.857%;height:142.857%;
+}
+.preview-overlay{
+  position:absolute;inset:0;background:transparent;cursor:pointer;
+  z-index:2;
+}
+.project-info{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.project-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--green);text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:16px;
+}
+.project h3{
+  font-family:'Unbounded',sans-serif;font-size:2rem;
+  font-weight:600;margin-bottom:16px;letter-spacing:-.02em;
+}
+.project-desc{color:var(--text-dim);margin-bottom:24px;font-size:1rem}
+.project-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.tech-pill{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  padding:6px 12px;background:var(--bg-3);border:1px solid var(--line);
+  border-radius:999px;color:var(--text-dim);
+}
+@media(max-width:900px){
+  .project-grid{grid-template-columns:1fr}
+  .project-preview{border-right:none;border-bottom:1px solid var(--line);min-height:340px}
+  .project-info{padding:32px 28px}
+}
+
+/* Coming soon card */
+.coming-soon{
+  margin-top:24px;padding:32px;
+  border:1px dashed var(--line-2);border-radius:var(--radius-lg);
+  background:var(--bg-2);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;
+}
+.coming-soon .label{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--green);text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:8px;
+}
+.coming-soon h4{
+  font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.2rem;
+}
+.coming-soon p{color:var(--text-dim);font-size:.95rem;margin-top:4px}
+
+/* === About === */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-text p{color:var(--text-dim);font-size:1.05rem;margin-bottom:20px;line-height:1.75}
+.about-text strong{color:var(--text);font-weight:500}
+.about-features{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.feature{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 20px;border:1px solid var(--line);border-radius:12px;
+  background:var(--bg-2);
+}
+.feature-icon{
+  flex-shrink:0;width:32px;height:32px;border-radius:8px;
+  background:var(--green-glow-soft);color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(52,211,153,.2);
+}
+.feature h5{font-weight:500;font-size:.95rem;margin-bottom:2px}
+.feature p{color:var(--text-dim);font-size:.85rem;margin:0}
+
+.code-block{
+  background:var(--bg-2);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:0;overflow:hidden;
+  font-family:'JetBrains Mono',monospace;font-size:.85rem;
+  position:relative;
+}
+.code-header{
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg-3);
+}
+.code-header .filename{
+  margin-left:12px;color:var(--text-dim);font-size:.8rem;
+}
+.code-body{padding:24px;line-height:1.85;color:var(--text-dim);overflow-x:auto}
+.code-body .keyword{color:#c084fc}
+.code-body .string{color:var(--green-bright)}
+.code-body .prop{color:#60a5fa}
+.code-body .comment{color:var(--text-muted);font-style:italic}
+.code-body .num{color:#fb923c}
+
+/* === CTA === */
+.cta-section{padding:80px 0 120px}
+.cta-box{
+  border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:80px 48px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);
+}
+.cta-box::before{
+  content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-glow) 0%,transparent 60%);
+  filter:blur(60px);pointer-events:none;
+}
+.cta-box > *{position:relative;z-index:1}
+.cta-box h2{
+  font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px;
+}
+.cta-box h2 em{color:var(--green);font-style:italic;font-weight:400}
+.cta-box p{color:var(--text-dim);font-size:1.1rem;max-width:520px;margin:0 auto 36px}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* === Footer === */
+footer{border-top:1px solid var(--line);padding:48px 0 32px}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+  margin-bottom:48px;
+}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+.footer-brand p{color:var(--text-dim);font-size:.9rem;margin-top:16px;max-width:380px}
+.footer-col h6{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  text-transform:uppercase;letter-spacing:.15em;
+  color:var(--text-muted);margin-bottom:16px;
+}
+.footer-col a{
+  display:block;color:var(--text-dim);font-size:.9rem;
+  margin-bottom:10px;transition:color .2s;
+}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--text-muted);flex-wrap:wrap;gap:12px;
+}
+.footer-bottom .built{color:var(--text-dim)}
+.footer-bottom .built span{color:var(--green)}
+
+/* Floating WhatsApp */
+.fab-wpp{
+  position:fixed;bottom:24px;right:24px;z-index:50;
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(37,211,102,.4);
+  transition:all .25s ease;
+}
+.fab-wpp:hover{transform:scale(1.08);box-shadow:0 14px 40px rgba(37,211,102,.55)}
+.fab-wpp svg{width:30px;height:30px}
+
+/* Reveal animation on scroll */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* selection */
+::selection{background:var(--green);color:#000}
+
+/* ===== Acessibilidade ===== */
+
+/* Skip link - pular para conteúdo (visível só com foco via teclado) */
+.skip-link{
+  position:absolute;left:-999px;top:0;z-index:1000;
+  background:var(--green);color:#000;
+  padding:12px 20px;border-radius:0 0 8px 0;
+  font-weight:600;font-size:.9rem;
+}
+.skip-link:focus{
+  left:0;
+  outline:3px solid #fff;outline-offset:2px;
+}
+
+/* Foco visível em todos os elementos interativos (navegação por teclado) */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible{
+  outline:3px solid var(--green-bright);
+  outline-offset:3px;
+  border-radius:6px;
+}
+/* Remove o outline apenas para foco via mouse, mantém para teclado */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible){
+  outline:none;
+}
+
+/* Respeitar preferência de menos animação do sistema operacional */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+
+<!-- Header -->
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+<header role="banner">
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="Hugo.Dev — página inicial">
+      <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Hugo Dev Web">
+        <defs>
+          <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6ee7b7"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0a0a" stroke="url(#brandGrad)" stroke-width="2"/>
+        <path d="M 17 23 L 9 32 L 17 41" stroke="url(#brandGrad)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 47 23 L 55 32 L 47 41" stroke="url(#brandGrad)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="url(#brandGrad)">
+          <rect x="22" y="22" width="4" height="20" rx="0.5"/>
+          <rect x="38" y="22" width="4" height="20" rx="0.5"/>
+          <rect x="22" y="30" width="20" height="4" rx="0.5"/>
+        </g>
+      </svg>
+      <span class="brand-text" aria-hidden="true">HUGO<span>.</span>DEV</span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="cta">Solicitar orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="main-content">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-tag">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Disponível para novos projetos</span>
+    </div>
+    <h1 id="hero-title">
+      Sites e sistemas web<br>
+      feitos <span class="accent">sob medida</span><br>
+      pro seu negócio.
+    </h1>
+    <p class="hero-sub">
+      Desenvolvedor full-stack com foco em soluções rápidas, modernas e que de fato convertem visitantes em clientes. Da landing page ao sistema completo.
+    </p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn btn-primary">
+        Solicitar orçamento
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#projetos" class="btn btn-ghost">
+        Ver projetos
+      </a>
+    </div>
+
+    <div class="stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Sob medida</div>
+      </div>
+      <div>
+        <div class="stat-num">⚡</div>
+        <div class="stat-label">Entrega rápida</div>
+      </div>
+      <div>
+        <div class="stat-num">📱</div>
+        <div class="stat-label">Mobile first</div>
+      </div>
+      <div>
+        <div class="stat-num">✓</div>
+        <div class="stat-label">Suporte pós-entrega</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" aria-labelledby="servicos-title">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Serviços</div>
+      <h2 class="section-title" id="servicos-title">Tudo que seu negócio precisa <em>online</em>, em um só lugar.</h2>
+      <p class="section-desc">Desenvolvo soluções web completas — do design até a publicação — usando as ferramentas mais modernas do mercado.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Landing Pages</h3>
+        <p>Páginas focadas em conversão para campanhas, lançamentos e captação de leads. Carregam rápido e vendem.</p>
+      </div>
+
+      <div class="service">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 9.5L12 4l10 5.5M2 9.5L12 15l10-5.5M2 9.5v6L12 21l10-5.5v-6"/></svg>
+        </div>
+        <h3>Sites Institucionais</h3>
+        <p>Site profissional pra sua empresa transmitir credibilidade e ser encontrada no Google.</p>
+      </div>
+
+      <div class="service">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </div>
+        <h3>Lojas Online</h3>
+        <p>E-commerce completo com catálogo, carrinho, checkout e integração com pagamentos. Sua loja 24h funcionando.</p>
+      </div>
+
+      <div class="service">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Sistemas de Agendamento</h3>
+        <p>Para barbearias, clínicas, salões e profissionais autônomos. Cliente agenda sozinho, você cuida do atendimento.</p>
+      </div>
+
+      <div class="service">
+        <span class="service-num">05</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Sistemas Web</h3>
+        <p>Painéis administrativos, dashboards e ferramentas internas pra automatizar processos do seu negócio.</p>
+      </div>
+
+      <div class="service">
+        <span class="service-num">06</span>
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Manutenção & Suporte</h3>
+        <p>Atualizações, ajustes, novas funcionalidades e correções. Seu site sempre no ar e funcionando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" aria-labelledby="projetos-title">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Projetos</div>
+      <h2 class="section-title" id="projetos-title">Trabalhos <em>recentes</em>.</h2>
+      <p class="section-desc">Cada projeto é pensado, desenhado e codado do zero, com cuidado em cada detalhe.</p>
+    </div>
+
+    <article class="project reveal">
+      <div class="project-grid">
+        <div class="project-preview">
+          <div class="browser-bar">
+            <span class="browser-dot"></span>
+            <span class="browser-dot"></span>
+            <span class="browser-dot"></span>
+            <span class="browser-url">agendeseushorarios.netlify.app</span>
+          </div>
+          <div class="preview-frame">
+            <iframe
+              src="https://agendeseushorarios.netlify.app"
+              loading="lazy"
+              title="Pré-visualização do projeto Agende Seus Horários"
+              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+              aria-hidden="true"
+              tabindex="-1"></iframe>
+            <a href="https://agendeseushorarios.netlify.app" target="_blank" rel="noopener noreferrer" class="preview-overlay" aria-label="Abrir o projeto Agende Seus Horários em uma nova aba"></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Sistema de Agendamento</span>
+          <h3>Agente Seus Horários</h3>
+          <p class="project-desc">
+            Plataforma de agendamento online para barbearias e profissionais autônomos. Cliente escolhe o serviço, o profissional, o horário e confirma — tudo sem precisar de telefone ou WhatsApp.
+          </p>
+          <div class="project-stack">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Netlify</span>
+            <span class="tech-pill">Responsivo</span>
+          </div>
+          <a href="https://agendeseushorarios.netlify.app" target="_blank" rel="noopener" class="btn btn-primary">
+            Ver projeto ao vivo
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="coming-soon reveal">
+      <div>
+        <div class="label">▸ Em desenvolvimento</div>
+        <h4>Loja online de roupas</h4>
+        <p>E-commerce completo em fase final de desenvolvimento. Em breve aqui no portfólio.</p>
+      </div>
+      <a href="#contato" class="btn btn-ghost">
+        Quer um projeto assim?
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">Sobre</div>
+        <h2 class="section-title" id="sobre-title">Por que trabalhar <em>comigo?</em></h2>
+        <p>
+          Sou <strong>Hugo</strong>, desenvolvedor web . Trabalho com tecnologia de ponta e foco total no resultado, entregando projetos rápidos, modernos e com qualidade superior pelo melhor custo-benefício.
+        </p>
+        <p>
+          Atendo desde profissionais autônomos que precisam de presença online até empresas que querem digitalizar processos com sistemas web sob medida.
+        </p>
+
+        <div class="about-features">
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <h5>Comunicação direta</h5>
+              <p>Você fala direto comigo, sem intermediário. Resposta rápida via WhatsApp.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <h5>Código próprio, do zero</h5>
+              <p>Nada de templates genéricos. Cada projeto é único e pensado pro seu negócio.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <h5>Preço justo</h5>
+              <p>Orçamento transparente, sem custos escondidos. Você sabe exatamente o que está pagando.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="browser-dot" style="background:#ef4444"></span>
+            <span class="browser-dot" style="background:#eab308"></span>
+            <span class="browser-dot" style="background:var(--green)"></span>
+            <span class="filename">hugo.dev.js</span>
+          </div>
+          <pre class="code-body"><code><span class="comment">// Como funciona o processo</span>
+<span class="keyword">const</span> <span class="prop">projeto</span> = {
+  <span class="prop">passo_1</span>: <span class="string">'Você me conta sua ideia'</span>,
+  <span class="prop">passo_2</span>: <span class="string">'Eu monto o orçamento'</span>,
+  <span class="prop">passo_3</span>: <span class="string">'Aprovação e prazo'</span>,
+  <span class="prop">passo_4</span>: <span class="string">'Desenvolvimento'</span>,
+  <span class="prop">passo_5</span>: <span class="string">'Ajustes finais'</span>,
+  <span class="prop">passo_6</span>: <span class="string">'Site no ar 🚀'</span>,
+
+  <span class="prop">tempo_medio</span>: <span class="string">'5 a 15 dias'</span>,
+  <span class="prop">suporte</span>: <span class="keyword">true</span>,
+  <span class="prop">satisfacao</span>: <span class="num">100</span>
+};
+
+<span class="prop">projeto</span>.<span class="prop">iniciar</span>();</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTATO -->
+<section id="contato" class="cta-section" aria-labelledby="contato-title">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="section-label" style="justify-content:center">Vamos conversar</div>
+      <h2 id="contato-title">Pronto pra colocar seu negócio <em>online?</em></h2>
+      <p>Me chama no WhatsApp ou manda um e-mail. Respondo rápido e o orçamento é totalmente gratuito.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/553398534836?text=Ol%C3%A1%20Hugo%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Conversar no WhatsApp (abre em nova aba)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a href="mailto:hugodpmd@gmail.com" class="btn btn-ghost" aria-label="Enviar e-mail para hugodpmd@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+          Enviar e-mail
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Hugo Dev Web">
+            <defs>
+              <linearGradient id="brandGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0a0a" stroke="url(#brandGradFooter)" stroke-width="2"/>
+            <path d="M 17 23 L 9 32 L 17 41" stroke="url(#brandGradFooter)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 47 23 L 55 32 L 47 41" stroke="url(#brandGradFooter)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="url(#brandGradFooter)">
+              <rect x="22" y="22" width="4" height="20" rx="0.5"/>
+              <rect x="38" y="22" width="4" height="20" rx="0.5"/>
+              <rect x="22" y="30" width="20" height="4" rx="0.5"/>
+            </g>
+          </svg>
+          <span class="brand-text">HUGO<span>.</span>DEV</span>
+        </div>
+        <p>Desenvolvimento web sob medida. Sites, sistemas e lojas online que fazem seu negócio crescer.</p>
+      </div>
+      <nav class="footer-col" aria-label="Navegação do rodapé">
+        <h6>Navegação</h6>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="footer-col">
+        <h6>Contato</h6>
+        <a href="https://wa.me/553398534836" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (abre em nova aba)">WhatsApp</a>
+        <a href="mailto:hugodpmd@gmail.com">hugodpmd@gmail.com</a>
+        <a href="https://www.instagram.com/hugdevweb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @hugdevweb (abre em nova aba)">@hugdevweb</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hugo.Dev Inc. All rights reserved.</span>
+
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/553398534836?text=Ol%C3%A1%20Hugo%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer" class="fab-wpp" aria-label="Conversar no WhatsApp (abre em nova aba)">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold:.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Header bg on scroll
+const header = document.querySelector('header');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 20) header.style.borderBottomColor = 'var(--line-2)';
+  else header.style.borderBottomColor = 'var(--line)';
+});
+</script>
+
+</body>
+</html>
